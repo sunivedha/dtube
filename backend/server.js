@@ -6,6 +6,7 @@ import protect from "./middleware/authMiddleware.js";
 import videoRoutes from "./routes/videoRoutes.js";
 import commentRoutes from "./routes/commentRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import cors from "cors";
 
 
 const app = express();
@@ -17,6 +18,8 @@ app.get("/",(req,res) => {
 });
 
 app.use(express.json());
+app.use(cors());
+
 app.use("/api/auth", authRoutes);
 app.use("/api/videos", videoRoutes);
 app.use("/api/comments", commentRoutes);
