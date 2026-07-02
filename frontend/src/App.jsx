@@ -6,6 +6,8 @@ import Signup from "./pages/Signup";
 import Watch from "./pages/Watch";
 import Upload from "./pages/Upload";
 import Subscriptions from "./pages/Subscriptions";
+import Channel from "./pages/Channel";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
     return (
@@ -17,9 +19,9 @@ function App() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<Signup />} />
                 <Route path="/watch/:id" element={<Watch />} />
-                <Route path="/upload" element={<Upload />} />
-                <Route path="/subscriptions" element={<Subscriptions />}
-            />
+                <Route path="/upload" element={<ProtectedRoute> <Upload /> </ProtectedRoute>}/>
+                <Route path="/subscriptions" element={ <ProtectedRoute> <Subscriptions /> </ProtectedRoute>}/>
+                <Route path="/channel/:id" element={<Channel />}/>
             </Routes>
         </>
     );

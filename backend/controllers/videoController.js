@@ -43,7 +43,7 @@ export const getAllVideos = async (req, res) => {
     try {
 
         const videos = await Video.find()
-            .populate("uploader", "name email profilePicture")
+            .populate("uploader", "name email profilePicture subscribers")
             .sort({ createdAt: -1 });
 
         res.status(200).json(videos);
@@ -62,8 +62,7 @@ export const getVideoById = async (req, res) => {
     try {
 
         const video = await Video.findById(req.params.id)
-            .populate("uploader", "name email profilePicture");
-
+            .populate("uploader", "name email profilePicture subscribers");
         if (!video) {
             return res.status(404).json({
                 message: "Video not found",
