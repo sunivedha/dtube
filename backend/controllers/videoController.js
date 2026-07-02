@@ -1,4 +1,5 @@
 import Video from "../models/video.js";
+import User from "../models/users.js";
 
 export const uploadVideo = async (req, res) => {
 
@@ -276,6 +277,55 @@ export const searchVideos = async (req, res) => {
         })
         .populate("uploader", "name profilePicture")
         .sort({ createdAt: -1 });
+
+        res.status(200).json(videos);
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: error.message,
+        });
+
+    }
+
+};
+export const getTrendingVideos = async (req, res) => {
+
+    try {
+
+        const videos = await Video.find()
+            .populate("uploader", "name profilePicture")
+            .sort({
+                views: -1,
+                createdAt: -1,
+            });
+
+        res.status(200).json(videos);
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: error.message,
+        });
+
+    }
+
+};
+export const getSubscribedVideos = async (req, res) => {
+
+    try {
+
+        const user = await User.findById(req.user.id);
+
+        const videos = await Video.find({
+            uploader: {
+                $in: user.subscribedChannels,
+            },
+        })
+        .populate("uploader", "name profilePicture")
+        .sort({
+            createdAt: -1,
+        });
 
         res.status(200).json(videos);
 

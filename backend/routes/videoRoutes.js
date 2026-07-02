@@ -8,18 +8,23 @@ import {
     dislikeVideo,
     deleteVideo,
     updateVideo,
+    getTrendingVideos,
+    getSubscribedVideos,
     searchVideos
 } from "../controllers/videoController.js";
 
 const router = express.Router();
 
+
 router.get("/search", searchVideos);
-router.get("/", getAllVideos);
-router.get("/:id", getVideoById);
+router.get("/trending", getTrendingVideos);
 router.put("/:id/like", protect, likeVideo);
 router.put("/:id/dislike", protect, dislikeVideo);
 router.delete("/:id", protect, deleteVideo);
 router.put("/:id", protect, updateVideo);
 router.post("/upload", protect, uploadVideo);
+router.get("/subscriptions", protect, getSubscribedVideos);
+router.get("/", getAllVideos);
+router.get("/:id", getVideoById);
 
 export default router;
