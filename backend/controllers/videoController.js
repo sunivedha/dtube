@@ -262,3 +262,29 @@ export const updateVideo = async (req, res) => {
     }
 
 };
+export const searchVideos = async (req, res) => {
+
+    try {
+
+        const query = req.query.q;
+
+        const videos = await Video.find({
+            title: {
+                $regex: query,
+                $options: "i",
+            },
+        })
+        .populate("uploader", "name profilePicture")
+        .sort({ createdAt: -1 });
+
+        res.status(200).json(videos);
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: error.message,
+        });
+
+    }
+
+};
