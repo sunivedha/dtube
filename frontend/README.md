@@ -1,16 +1,131 @@
-# React + Vite
+# DTube - Full Stack Video Sharing Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+DTube is a full-stack video sharing web application inspired by YouTube. Users can create an account, upload videos, watch content, interact through likes and comments, subscribe to channels, and manage their profiles. The application also includes an Admin Dashboard for platform management.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+### User Authentication
+- User Registration
+- Secure Login using JWT Authentication
+- Email Verification
+- Forgot Password
+- Password Reset
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Video Management
+- Upload videos
+- Upload custom thumbnails
+- Watch videos
+- Video view counting
+- Like and Dislike videos
+- Search videos
+- Browse latest uploads
 
-## Expanding the Oxlint configuration
+### User Features
+- User Profiles
+- Personal Channel
+- Subscribe / Unsubscribe to channels
+- View subscribed channels
+- Comment on videos
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### Admin Dashboard
+- Dashboard statistics
+- Manage users
+- Manage videos
+- Manage comments
+- Delete inappropriate content
+
+---
+
+## Tech Stack
+
+### Frontend
+- React
+- Vite
+- React Router
+- Axios
+- React Toastify
+- CSS
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT Authentication
+- Nodemailer
+
+### Cloud Services
+- MongoDB Atlas
+- Cloudinary
+
+---
+
+## Project Structure
+
+```
+DTube
+│
+├── frontend
+│   ├── src
+│   ├── public
+│   └── package.json
+│
+├── backend
+│   ├── controllers
+│   ├── middleware
+│   ├── models
+│   ├── routes
+│   ├── server.js
+│   └── package.json
+│
+└── README.md
+```
+
+---
+
+## Installation
+
+### Clone the repository
+
+```bash
+git clone https://github.com/sunivedha/DTube.git
+```
+
+### Backend
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+## Future Improvements
+
+- Video recommendations
+- Playlist support
+- Watch History
+- Notifications
+- Live Streaming
+- Dark Mode
+- Video Analytics
+
+
+---
+
+## Author
+
+**Nivedha**
+
+Full Stack MERN Project
