@@ -1,22 +1,35 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
+import { uploadImage, uploadVideo } from "../services/cloudinary";
 
 function Upload() {
-
     const navigate = useNavigate();
 
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
-    const [videoUrl, setVideoUrl] = useState("");
-    const [thumbnailUrl, setThumbnailUrl] = useState("");
     const [category, setCategory] = useState("");
 
-    const handleUpload = async (e) => {
+    const [videoFile, setVideoFile] = useState(null);
+    const [thumbnailFile, setThumbnailFile] = useState(null);
 
+    const [loading, setLoading] = useState(false);
+
+    const handleUpload = async (e) => {
         e.preventDefault();
 
+        if (!videoFile || !thumbnailFile) {
+            alert("Please select both video and thumbnail.");
+            return;
+        }
+
         try {
+            setLoading(true);
+
+            const [videoUrl, thumbnailUrl] = await Promise.all([
+                uploadVideo(videoFile),
+                uploadImage(thumbnailFile),
+            ]);
 
             const token = localStorage.getItem("token");
 
@@ -36,29 +49,26 @@ function Upload() {
                 }
             );
 
-            alert("Video uploaded!");
+            alert("Video uploaded successfully!");
 
             navigate("/");
 
         } catch (error) {
-
             console.log(error);
-
             alert(error.response?.data?.message || "Upload failed");
-
+        } finally {
+            setLoading(false);
         }
-
     };
 
     return (
-
-        <div>
-
+        <div style={{ padding: "20px" }}>
             <h2>Upload Video</h2>
 
             <form onSubmit={handleUpload}>
 
                 <input
+                    type="text"
                     placeholder="Title"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
@@ -74,23 +84,32 @@ function Upload() {
 
                 <br /><br />
 
+                <label>Select Video</label>
+
+                <br />
+
                 <input
-                    placeholder="Video URL"
-                    value={videoUrl}
-                    onChange={(e) => setVideoUrl(e.target.value)}
+                    type="file"
+                    accept="video/*"
+                    onChange={(e) => setVideoFile(e.target.files[0])}
+                />
+
+                <br /><br />
+
+                <label>Select Thumbnail</label>
+
+                <br />
+
+                <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => setThumbnailFile(e.target.files[0])}
                 />
 
                 <br /><br />
 
                 <input
-                    placeholder="Thumbnail URL"
-                    value={thumbnailUrl}
-                    onChange={(e) => setThumbnailUrl(e.target.value)}
-                />
-
-                <br /><br />
-
-                <input
+                    type="text"
                     placeholder="Category"
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
@@ -98,16 +117,13 @@ function Upload() {
 
                 <br /><br />
 
-                <button type="submit">
-                    Upload
+                <button type="submit" disabled={loading}>
+                    {loading ? "Uploading..." : "Upload"}
                 </button>
 
             </form>
-
         </div>
-
     );
-
 }
 
 export default Upload;

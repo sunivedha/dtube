@@ -1,10 +1,12 @@
 import { useState } from "react";
 import api from "../services/api";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const navigate = useNavigate();
 
     const handleLogin = async (e) => {
         e.preventDefault();
@@ -16,11 +18,11 @@ function Login() {
                 password,
             });
 
-            localStorage.setItem("token", response.data.token);
+                localStorage.setItem("token", response.data.token);
 
-            alert("Login Successful!");
+                alert("Login Successful!");
 
-            console.log("Saved Token:", localStorage.getItem("token"));
+                navigate("/");
         } catch (error) {
 
             alert(error.response?.data?.message || "Login Failed");
@@ -58,6 +60,38 @@ function Login() {
                 <button type="submit">
                     Login
                 </button>
+                <br /><br />
+
+                <a href="/forgot-password">
+                    Forgot Password?
+                </a>       
+                <br /><br />
+
+<button
+    onClick={async () => {
+
+        const email = prompt("Enter your email");
+
+        if (!email) return;
+
+        try {
+
+            const res = await api.post("/auth/resend-verification", {
+                email,
+            });
+
+            alert(res.data.message);
+
+        } catch (err) {
+
+            alert(err.response?.data?.message || "Failed");
+
+        }
+
+    }}
+>
+    Resend Verification Email
+</button>         
 
             </form>
 

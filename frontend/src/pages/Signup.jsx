@@ -15,16 +15,15 @@ function Signup() {
         e.preventDefault();
 
         try {
+                await api.post("/auth/signup", {
+                    name,
+                    email,
+                    password,
+                });
 
-            await api.post("/auth/signup", {
-                name,
-                email,
-                password,
-            });
+                alert("Account created successfully! Please verify your email before logging in.");
 
-            alert("Account created successfully!");
-
-            navigate("/login");
+                navigate("/login");
 
         } catch (error) {
 

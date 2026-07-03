@@ -22,9 +22,13 @@ function VideoCard({ video }) {
             >
 
                 <img
-                    src="https://placehold.co/400x220"
-                    alt="thumbnail"
-                    width="300"
+                    src={video.thumbnailUrl}
+                    alt={video.title}
+                    style={{
+                        width: "300px",
+                        height: "180px",
+                        objectFit: "cover",
+                    }}
                 />
 
                 <h3>{video.title}</h3>

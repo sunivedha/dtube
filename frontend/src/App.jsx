@@ -8,6 +8,9 @@ import Upload from "./pages/Upload";
 import Subscriptions from "./pages/Subscriptions";
 import Channel from "./pages/Channel";
 import ProtectedRoute from "./components/ProtectedRoute";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
+import VerifyEmail from "./pages/VerifyEmail";
 
 function App() {
     return (
@@ -22,6 +25,19 @@ function App() {
                 <Route path="/upload" element={<ProtectedRoute> <Upload /> </ProtectedRoute>}/>
                 <Route path="/subscriptions" element={ <ProtectedRoute> <Subscriptions /> </ProtectedRoute>}/>
                 <Route path="/channel/:id" element={<Channel />}/>
+                <Route
+                    path="/forgot-password"
+                    element={<ForgotPassword />}
+                />
+
+                <Route
+                    path="/reset-password/:token"
+                    element={<ResetPassword />}
+                />
+                <Route
+                    path="/verify-email/:token"
+                    element={<VerifyEmail />}
+                />
             </Routes>
         </>
     );

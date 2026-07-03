@@ -146,10 +146,21 @@ function Watch() {
 
     return (
         <div style={{ padding: "20px" }}>
-            <img
-                src="https://placehold.co/900x500"
-                alt="video"
-            />
+            <video
+    width="900"
+    controls
+    style={{
+        maxWidth: "100%",
+        borderRadius: "10px",
+    }}
+>
+    <source
+        src={video.videoUrl}
+        type="video/mp4"
+    />
+
+    Your browser does not support the video tag.
+</video>
 
             <h1>{video.title}</h1>
 

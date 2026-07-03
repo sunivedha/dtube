@@ -37,11 +37,31 @@ const userSchema = new mongoose.Schema(
         },
     ],
 
-    role:{
-        type: String,
-        enum: ["user","admin"],
-        default:"user",
-    },
+    role: {
+    type: String,
+    enum: ["user", "admin"],
+    default: "user",
+},
+isVerified: {
+    type: Boolean,
+    default: false,
+},
+
+verificationToken: {
+    type: String,
+},
+
+verificationTokenExpire: {
+    type: Date,
+},
+
+resetPasswordToken: {
+    type: String,
+},
+
+resetPasswordExpire: {
+    type: Date,
+},
 },
 {
     timestamps: true,
