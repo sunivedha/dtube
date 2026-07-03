@@ -2,8 +2,10 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import { uploadImage, uploadVideo } from "../services/cloudinary";
+import "./Upload.css";
 
 function Upload() {
+
     const navigate = useNavigate();
 
     const [title, setTitle] = useState("");
@@ -16,14 +18,19 @@ function Upload() {
     const [loading, setLoading] = useState(false);
 
     const handleUpload = async (e) => {
+
         e.preventDefault();
 
         if (!videoFile || !thumbnailFile) {
+
             alert("Please select both video and thumbnail.");
+
             return;
+
         }
 
         try {
+
             setLoading(true);
 
             const [videoUrl, thumbnailUrl] = await Promise.all([
@@ -53,77 +60,124 @@ function Upload() {
 
             navigate("/");
 
-        } catch (error) {
-            console.log(error);
-            alert(error.response?.data?.message || "Upload failed");
-        } finally {
-            setLoading(false);
         }
+
+        catch (error) {
+
+            console.log(error);
+
+            alert(error.response?.data?.message || "Upload failed");
+
+        }
+
+        finally {
+
+            setLoading(false);
+
+        }
+
     };
 
     return (
-        <div style={{ padding: "20px" }}>
-            <h2>Upload Video</h2>
 
-            <form onSubmit={handleUpload}>
+        <div className="upload-page">
 
-                <input
-                    type="text"
-                    placeholder="Title"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                />
+            <div className="upload-card">
 
-                <br /><br />
+                <h2>Upload New Video</h2>
 
-                <textarea
-                    placeholder="Description"
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                />
+                <form
+                    className="upload-form"
+                    onSubmit={handleUpload}
+                >
 
-                <br /><br />
+                    <input
+                        type="text"
+                        placeholder="Video title"
+                        value={title}
+                        onChange={(e)=>setTitle(e.target.value)}
+                        required
+                    />
 
-                <label>Select Video</label>
+                    <textarea
+                        placeholder="Describe your video"
+                        value={description}
+                        onChange={(e)=>setDescription(e.target.value)}
+                    />
 
-                <br />
+                    <input
+                        type="text"
+                        placeholder="Category"
+                        value={category}
+                        onChange={(e)=>setCategory(e.target.value)}
+                    />
 
-                <input
-                    type="file"
-                    accept="video/*"
-                    onChange={(e) => setVideoFile(e.target.files[0])}
-                />
+                    <div className="file-box">
 
-                <br /><br />
+                        <label>Video File</label>
 
-                <label>Select Thumbnail</label>
+                        <input
+                            type="file"
+                            accept="video/*"
+                            onChange={(e)=>setVideoFile(e.target.files[0])}
+                        />
 
-                <br />
+                        {
+                            videoFile &&
+                            <div className="file-name">
+                                {videoFile.name}
+                            </div>
+                        }
 
-                <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => setThumbnailFile(e.target.files[0])}
-                />
+                    </div>
 
-                <br /><br />
+                    <div className="file-box">
 
-                <input
-                    type="text"
-                    placeholder="Category"
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value)}
-                />
+                        <label>Thumbnail</label>
 
-                <br /><br />
+                        <input
+                            type="file"
+                            accept="image/*"
+                            onChange={(e)=>setThumbnailFile(e.target.files[0])}
+                        />
 
-                <button type="submit" disabled={loading}>
-                    {loading ? "Uploading..." : "Upload"}
-                </button>
+                        {
+                            thumbnailFile &&
+                            <>
+                                <div className="file-name">
+                                    {thumbnailFile.name}
+                                </div>
 
-            </form>
+                                <img
+                                    src={URL.createObjectURL(thumbnailFile)}
+                                    alt="preview"
+                                    className="thumbnail-preview"
+                                />
+                            </>
+                        }
+
+                    </div>
+
+                    <button
+                        className="upload-btn-submit"
+                        type="submit"
+                        disabled={loading}
+                    >
+                        {
+                            loading
+                            ? "Uploading..."
+                            : "Upload Video"
+                        }
+                    </button>
+
+                </form>
+
+            </div>
+
         </div>
+
     );
+
 }
 
 export default Upload;

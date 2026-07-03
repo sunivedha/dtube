@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import api from "../services/api";
+import "./Auth.css";
 
 function ForgotPassword() {
 
@@ -20,7 +22,11 @@ function ForgotPassword() {
 
             alert(response.data.message);
 
-        } catch (error) {
+            setEmail("");
+
+        }
+
+        catch (error) {
 
             alert(
                 error.response?.data?.message ||
@@ -33,27 +39,53 @@ function ForgotPassword() {
 
     return (
 
-        <div>
+        <div className="auth-page">
 
-            <h2>Forgot Password</h2>
+            <div className="auth-card">
 
-            <form onSubmit={handleSubmit}>
+                <h2>Forgot Password</h2>
 
-                <input
-                    type="email"
-                    placeholder="Enter your email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                />
+                <p
+                    style={{
+                        textAlign: "center",
+                        color: "#666",
+                        marginBottom: "25px",
+                    }}
+                >
+                    Enter your registered email address and we'll send you a password reset link.
+                </p>
 
-                <br /><br />
+                <form
+                    className="auth-form"
+                    onSubmit={handleSubmit}
+                >
 
-                <button type="submit">
-                    Send Reset Link
-                </button>
+                    <input
+                        type="email"
+                        placeholder="Email Address"
+                        value={email}
+                        onChange={(e)=>setEmail(e.target.value)}
+                        required
+                        autoComplete="email"
+                    />
 
-            </form>
+                    <button
+                        type="submit"
+                        className="auth-btn"
+                    >
+                        Send Reset Link
+                    </button>
+
+                    <Link
+                        to="/login"
+                        className="auth-link"
+                    >
+                        Back to Login
+                    </Link>
+
+                </form>
+
+            </div>
 
         </div>
 

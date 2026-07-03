@@ -1,0 +1,170 @@
+.channel-page{
+
+    max-width:1300px;
+
+    margin:auto;
+
+    padding:40px;
+
+}
+
+.channel-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:30px;
+
+    background:#f8f8f8;
+
+    padding:35px;
+
+    border-radius:18px;
+
+    box-shadow:0 3px 12px rgba(0,0,0,.08);
+
+    margin-bottom:40px;
+
+}
+
+.channel-avatar{
+
+    width:110px;
+
+    height:110px;
+
+    border-radius:50%;
+
+    background:#ff4d4d;
+
+    color:white;
+
+    font-size:42px;
+
+    font-weight:bold;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.channel-info h1{
+
+    margin:0;
+
+    color:#111;
+
+    font-size:36px;
+
+}
+
+.channel-email{
+
+    color:#666;
+
+    margin-top:8px;
+
+}
+
+.channel-subs{
+
+    margin-top:15px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:#333;
+
+}
+
+.channel-divider{
+
+    margin:40px 0;
+
+    border:none;
+
+    border-top:1px solid #ddd;
+
+}
+
+.channel-title{
+
+    font-size:28px;
+
+    color:#111;
+
+    margin-bottom:25px;
+
+}
+
+.video-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+
+    gap:25px;
+
+}
+
+.no-videos{
+
+    text-align:center;
+
+    color:#777;
+
+    padding:60px;
+
+    font-size:20px;
+
+}
+
+@media(max-width:768px){
+
+.channel-header{
+
+    flex-direction:column;
+
+    text-align:center;
+
+}
+
+.channel-avatar{
+
+    width:90px;
+
+    height:90px;
+
+    font-size:34px;
+
+}
+
+.channel-info h1{
+
+    font-size:30px;
+
+}
+
+}
+@media(max-width:700px){
+
+.channel-header{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+.channel-avatar{
+
+margin-bottom:20px;
+
+}
+
+}

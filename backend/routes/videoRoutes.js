@@ -1,5 +1,6 @@
 import express from "express";
 import protect from "../middleware/authMiddleware.js";
+import adminOnly from "../middleware/adminMiddleware.js";
 import {
     uploadVideo,
     getAllVideos,
@@ -10,7 +11,8 @@ import {
     updateVideo,
     getTrendingVideos,
     getSubscribedVideos,
-    searchVideos
+    searchVideos,
+    adminDeleteVideo
 } from "../controllers/videoController.js";
 
 const router = express.Router();
@@ -26,5 +28,11 @@ router.post("/upload", protect, uploadVideo);
 router.get("/subscriptions", protect, getSubscribedVideos);
 router.get("/", getAllVideos);
 router.get("/:id", getVideoById);
+router.delete(
+    "/admin/:id",
+    protect,
+    adminOnly,
+    adminDeleteVideo
+);
 
 export default router;

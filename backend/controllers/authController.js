@@ -98,7 +98,11 @@ export const login = async (req, res) => {
         }
 
         const token = jwt.sign(
-            { id: user._id, role: user.role },
+            {
+                id: user._id,
+                name: user.name,
+                role: user.role,
+            },
             process.env.DTUBE_CONSTELLATION_Conspiracy_SECRET,
             { expiresIn: "7d" }
         );

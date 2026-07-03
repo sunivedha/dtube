@@ -1,14 +1,18 @@
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
-import { useNavigate } from "react-router-dom";
+import "./Auth.css";
 
 function Login() {
 
     const [email, setEmail] = useState("");
+
     const [password, setPassword] = useState("");
+
     const navigate = useNavigate();
 
     const handleLogin = async (e) => {
+
         e.preventDefault();
 
         try {
@@ -18,14 +22,55 @@ function Login() {
                 password,
             });
 
-                localStorage.setItem("token", response.data.token);
+            localStorage.setItem(
+                "token",
+                response.data.token
+            );
 
-                alert("Login Successful!");
+            alert("Login Successful!");
 
-                navigate("/");
-        } catch (error) {
+            navigate("/");
 
-            alert(error.response?.data?.message || "Login Failed");
+        }
+
+        catch (error) {
+
+            alert(
+                error.response?.data?.message ||
+                "Login Failed"
+            );
+
+        }
+
+    };
+
+    const resendVerification = async () => {
+
+        const email = prompt(
+            "Enter your registered email"
+        );
+
+        if (!email) return;
+
+        try {
+
+            const res = await api.post(
+                "/auth/resend-verification",
+                {
+                    email,
+                }
+            );
+
+            alert(res.data.message);
+
+        }
+
+        catch (error) {
+
+            alert(
+                error.response?.data?.message ||
+                "Failed"
+            );
 
         }
 
@@ -33,67 +78,67 @@ function Login() {
 
     return (
 
-        <div>
+        <div className="auth-page">
 
-            <h2>Login</h2>
+            <div className="auth-card">
 
-            <form onSubmit={handleLogin}>
+                <h2>Welcome Back</h2>
 
-                <input
-                    type="email"
-                    placeholder="Email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                />
+                <form
+                    className="auth-form"
+                    onSubmit={handleLogin}
+                >
 
-                <br /><br />
+                    <input
+                        type="email"
+                        placeholder="Email"
+                        value={email}
+                        onChange={(e)=>setEmail(e.target.value)}
+                        required
+                        autoComplete="email"
+                    />
 
-                <input
-                    type="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                />
+                    <input
+                        type="password"
+                        placeholder="Password"
+                        value={password}
+                        onChange={(e)=>setPassword(e.target.value)}
+                        required
+                        autoComplete="current-password"
+                    />
 
-                <br /><br />
+                    <button
+                        className="auth-btn"
+                        type="submit"
+                    >
+                        Login
+                    </button>
 
-                <button type="submit">
-                    Login
-                </button>
-                <br /><br />
+                    <Link
+                        className="auth-link"
+                        to="/forgot-password"
+                    >
+                        Forgot Password?
+                    </Link>
 
-                <a href="/forgot-password">
-                    Forgot Password?
-                </a>       
-                <br /><br />
+                    <button
+                        type="button"
+                        className="secondary-btn"
+                        onClick={resendVerification}
+                    >
+                        Resend Verification Email
+                    </button>
 
-<button
-    onClick={async () => {
+                    <Link
+                        className="auth-link"
+                        to="/signup"
+                    >
+                        Don't have an account? Sign Up
+                    </Link>
 
-        const email = prompt("Enter your email");
+                </form>
 
-        if (!email) return;
-
-        try {
-
-            const res = await api.post("/auth/resend-verification", {
-                email,
-            });
-
-            alert(res.data.message);
-
-        } catch (err) {
-
-            alert(err.response?.data?.message || "Failed");
-
-        }
-
-    }}
->
-    Resend Verification Email
-</button>         
-
-            </form>
+            </div>
 
         </div>
 

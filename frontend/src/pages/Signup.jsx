@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
-import { useNavigate } from "react-router-dom";
+import "./Auth.css";
 
 function Signup() {
 
@@ -15,19 +16,27 @@ function Signup() {
         e.preventDefault();
 
         try {
-                await api.post("/auth/signup", {
-                    name,
-                    email,
-                    password,
-                });
 
-                alert("Account created successfully! Please verify your email before logging in.");
+            await api.post("/auth/signup", {
+                name,
+                email,
+                password,
+            });
 
-                navigate("/login");
+            alert(
+                "Account created successfully!\n\nPlease verify your email before logging in."
+            );
 
-        } catch (error) {
+            navigate("/login");
 
-            alert(error.response?.data?.message || "Signup Failed");
+        }
+
+        catch (error) {
+
+            alert(
+                error.response?.data?.message ||
+                "Signup Failed"
+            );
 
         }
 
@@ -35,44 +44,61 @@ function Signup() {
 
     return (
 
-        <div>
+        <div className="auth-page">
 
-            <h2>Signup</h2>
+            <div className="auth-card">
 
-            <form onSubmit={handleSignup}>
+                <h2>Create Your Account</h2>
 
-                <input
-                    type="text"
-                    placeholder="Name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                />
+                <form
+                    className="auth-form"
+                    onSubmit={handleSignup}
+                >
 
-                <br /><br />
+                    <input
+                        type="text"
+                        placeholder="Full Name"
+                        value={name}
+                        onChange={(e)=>setName(e.target.value)}
+                        required
+                        autoComplete="name"
+                    />
 
-                <input
-                    type="email"
-                    placeholder="Email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                />
+                    <input
+                        type="email"
+                        placeholder="Email Address"
+                        value={email}
+                        onChange={(e)=>setEmail(e.target.value)}
+                        required
+                        autoComplete="email"
+                    />
 
-                <br /><br />
+                    <input
+                        type="password"
+                        placeholder="Password"
+                        value={password}
+                        onChange={(e)=>setPassword(e.target.value)}
+                        required
+                        autoComplete="new-password"
+                    />
 
-                <input
-                    type="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                />
+                    <button
+                        type="submit"
+                        className="auth-btn"
+                    >
+                        Create Account
+                    </button>
 
-                <br /><br />
+                    <Link
+                        className="auth-link"
+                        to="/login"
+                    >
+                        Already have an account? Login
+                    </Link>
 
-                <button type="submit">
-                    Signup
-                </button>
+                </form>
 
-            </form>
+            </div>
 
         </div>
 

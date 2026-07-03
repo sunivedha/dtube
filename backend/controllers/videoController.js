@@ -337,3 +337,30 @@ export const getSubscribedVideos = async (req, res) => {
     }
 
 };
+export const adminDeleteVideo = async (req, res) => {
+
+    try {
+
+        const video = await Video.findById(req.params.id);
+
+        if (!video) {
+            return res.status(404).json({
+                message: "Video not found",
+            });
+        }
+
+        await video.deleteOne();
+
+        res.json({
+            message: "Video deleted successfully",
+        });
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: error.message,
+        });
+
+    }
+
+};

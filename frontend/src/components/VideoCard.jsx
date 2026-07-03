@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import "./VideoCard.css";
 
 function VideoCard({ video }) {
 
@@ -6,36 +7,38 @@ function VideoCard({ video }) {
 
         <Link
             to={`/watch/${video._id}`}
-            style={{
-                textDecoration: "none",
-                color: "black",
-            }}
+            className="video-link"
         >
 
-            <div
-                style={{
-                    border: "1px solid lightgray",
-                    padding: "15px",
-                    marginBottom: "20px",
-                    borderRadius: "10px",
-                }}
-            >
+            <div className="video-card">
 
                 <img
+                    className="thumbnail"
                     src={video.thumbnailUrl}
                     alt={video.title}
-                    style={{
-                        width: "300px",
-                        height: "180px",
-                        objectFit: "cover",
-                    }}
                 />
 
-                <h3>{video.title}</h3>
+                <div className="video-info">
 
-                <p>{video.uploader.name}</p>
+                    <h3 className="video-title">
 
-                <p>{video.views} views</p>
+                        {video.title}
+
+                    </h3>
+
+                    <div className="channel-name">
+
+                        {video.uploader?.name || "Deleted User"}
+
+                    </div>
+
+                    <div className="video-stats">
+
+                        {video.views} views
+
+                    </div>
+
+                </div>
 
             </div>
 

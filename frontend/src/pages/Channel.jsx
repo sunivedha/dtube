@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import api from "../services/api";
 import VideoCard from "../components/VideoCard";
+import "./Channel.css";
 
 function Channel() {
 
@@ -18,20 +19,42 @@ function Channel() {
 
     const fetchChannel = async () => {
 
-        try {
+    try {
 
-            const response = await api.get(`/users/${id}`);
+        let response;
 
-            setUser(response.data.user);
-            setVideos(response.data.videos);
+        if (id === "me") {
 
-        } catch (error) {
+            const token = localStorage.getItem("token");
 
-            console.log(error);
+            response = await api.get(
+                "/users/channel/me",
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                }
+            );
+
+        } else {
+
+            response = await api.get(`/users/${id}`);
 
         }
 
-    };
+        setUser(response.data.user);
+
+        setVideos(response.data.videos);
+
+    }
+
+    catch (error) {
+
+        console.log(error);
+
+    }
+
+};
 
     if (!user) {
 
@@ -41,38 +64,85 @@ function Channel() {
 
     return (
 
-        <div style={{ padding: "20px" }}>
+        <div className="channel-page">
 
-            <h1>{user.name}</h1>
+            <div className="channel-header">
 
-            <p>{user.email}</p>
+                <div className="channel-avatar">
 
-            <p>
-                Subscribers: {user.subscribers.length}
-            </p>
+                    {user.name.charAt(0).toUpperCase()}
 
-            <hr />
+                </div>
 
-            <h2>Videos</h2>
+                <div className="channel-info">
 
-            <div
-                style={{
-                    display: "flex",
-                    flexWrap: "wrap",
-                    gap: "20px",
-                }}
-            >
+                    <h1>{user.name}</h1>
 
-                {videos.map((video) => (
+                    <div className="channel-email">
 
-                    <VideoCard
-                        key={video._id}
-                        video={video}
-                    />
+                        {user.email}
 
-                ))}
+                    </div>
+
+                    <div className="channel-subs">
+
+                        {user.subscribers.length} Subscribers
+
+                    </div>
+
+                </div>
 
             </div>
+
+            <hr className="channel-divider"/>
+
+            <h2 className="channel-title">
+
+                Videos
+
+            </h2>
+
+            {
+
+                videos.length===0 ?
+
+                (
+
+                    <div className="no-videos">
+
+                        No videos uploaded yet.
+
+                    </div>
+
+                )
+
+                :
+
+                (
+
+                    <div className="video-grid">
+
+                        {
+
+                            videos.map(video=>
+
+                                <VideoCard
+
+                                    key={video._id}
+
+                                    video={video}
+
+                                />
+
+                            )
+
+                        }
+
+                    </div>
+
+                )
+
+            }
 
         </div>
 

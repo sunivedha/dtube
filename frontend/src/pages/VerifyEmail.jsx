@@ -1,12 +1,15 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import api from "../services/api";
+import "./Auth.css";
 
 function VerifyEmail() {
 
     const { token } = useParams();
 
     const navigate = useNavigate();
+
+    const [status, setStatus] = useState("Verifying your email...");
 
     useEffect(() => {
 
@@ -22,18 +25,31 @@ function VerifyEmail() {
                 `/auth/verify-email/${token}`
             );
 
-            alert(response.data.message);
+            setStatus(response.data.message);
 
-            navigate("/login");
+            setTimeout(() => {
 
-        } catch (error) {
+                navigate("/login");
 
-            alert(
+            }, 2500);
+
+        }
+
+        catch (error) {
+
+            setStatus(
+
                 error.response?.data?.message ||
-                "Verification failed"
+
+                "Verification failed."
+
             );
 
-            navigate("/login");
+            setTimeout(() => {
+
+                navigate("/login");
+
+            }, 2500);
 
         }
 
@@ -41,9 +57,34 @@ function VerifyEmail() {
 
     return (
 
-        <div>
+        <div className="auth-page">
 
-            <h2>Verifying your email...</h2>
+            <div className="auth-card">
+
+                <h2>Email Verification</h2>
+
+                <p
+                    style={{
+                        textAlign: "center",
+                        color: "#444",
+                        fontSize: "16px",
+                        lineHeight: "1.6",
+                    }}
+                >
+                    {status}
+                </p>
+
+                <p
+                    style={{
+                        textAlign: "center",
+                        marginTop: "20px",
+                        color: "#888",
+                    }}
+                >
+                    Redirecting to Login...
+                </p>
+
+            </div>
 
         </div>
 

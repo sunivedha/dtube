@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import api from "../services/api";
+import "./Watch.css";
 
 function Watch() {
     const { id } = useParams();
@@ -144,15 +145,11 @@ function Watch() {
         return <h2>Loading...</h2>;
     }
 
-    return (
-        <div style={{ padding: "20px" }}>
+   return (
+    <div className="watch-page">
             <video
-    width="900"
     controls
-    style={{
-        maxWidth: "100%",
-        borderRadius: "10px",
-    }}
+    className="video-player"
 >
     <source
         src={video.videoUrl}
@@ -162,46 +159,77 @@ function Watch() {
     Your browser does not support the video tag.
 </video>
 
-            <h1>{video.title}</h1>
+           <h1 className="video-title">
+    {video.title}
+</h1>
 
             <p>{video.description}</p>
 
+           <div className="video-meta">
+
+    <div className="channel-box">
+
+        <div className="channel-avatar">
+
+            {video.uploader.name.charAt(0).toUpperCase()}
+
+        </div>
+
+        <div>
+
             <Link
-    to={`/channel/${video.uploader._id}`}
-    style={{
-        textDecoration: "none",
-        color: "blue",
-    }}
->
-    <h3>{video.uploader.name}</h3>
-</Link>
+                to={`/channel/${video.uploader._id}`}
+                style={{
+                    textDecoration:"none"
+                }}
+            >
 
-            <p>
-                Subscribers:{" "}
-                {video.uploader.subscribers
-                    ? video.uploader.subscribers.length
-                    : 0}
-            </p>
+                <div className="channel-name">
 
-            <button onClick={handleSubscribe}>
-                {isSubscribed ? "Subscribed" : "Subscribe"}
-            </button>
+                    {video.uploader?.name || "Unknown User"}
 
-            <p>{video.views} views</p>
+                </div>
 
-            <br />
+            </Link>
 
-            <button onClick={handleLike}>
-                👍 Like ({video.likes.length})
-            </button>
+            <div className="channel-subs">
 
-            {" "}
+                {video.uploader.subscribers?.length || 0} subscribers
 
-            <button onClick={handleDislike}>
-                👎 Dislike ({video.dislikes.length})
-            </button>
+            </div>
 
-            <hr />
+        </div>
+
+    </div>
+
+    <button
+        className="subscribe-btn"
+        onClick={handleSubscribe}
+    >
+
+        {isSubscribed
+            ? "Subscribed"
+            : "Subscribe"}
+
+    </button>
+
+</div>
+
+           <p>
+    {video.views} views •{" "}
+    {new Date(video.createdAt).toLocaleDateString()}
+</p>
+<div style={{ display: "flex", gap: "10px", marginTop: "10px" }}>
+
+    <button onClick={handleLike}>
+        Like ({video.likes.length})
+    </button>
+
+    <button onClick={handleDislike}>
+        Dislike ({video.dislikes.length})
+    </button>
+
+</div>
 
             <h2>Comments</h2>
 

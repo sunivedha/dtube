@@ -1,5 +1,13 @@
 import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
+import { jwtDecode } from "jwt-decode";
+import {
+    FaSearch,
+    FaUserCircle,
+    FaUpload,
+} from "react-icons/fa";
+
+import "./Navbar.css";
 
 function Navbar() {
 
@@ -8,6 +16,64 @@ function Navbar() {
     const token = localStorage.getItem("token");
 
     const [search, setSearch] = useState("");
+
+    const [showMenu, setShowMenu] = useState(false);
+
+    const menuRef = useRef(null);
+
+    let userName = "Profile";
+    let isAdmin = false;
+
+    if (token) {
+
+        try {
+
+            const decoded = jwtDecode(token);
+
+            userName = decoded.name;
+
+            isAdmin = decoded.role === "admin";
+
+        }
+
+        catch (error) {
+
+            console.log(error);
+
+        }
+
+    }
+
+    useEffect(() => {
+
+        function handleClickOutside(event) {
+
+            if (
+                menuRef.current &&
+                !menuRef.current.contains(event.target)
+            ) {
+
+                setShowMenu(false);
+
+            }
+
+        }
+
+        document.addEventListener(
+            "mousedown",
+            handleClickOutside
+        );
+
+        return () => {
+
+            document.removeEventListener(
+                "mousedown",
+                handleClickOutside
+            );
+
+        };
+
+    }, []);
 
     const handleLogout = () => {
 
@@ -19,7 +85,7 @@ function Navbar() {
 
     const handleSearch = () => {
 
-        if (search.trim() === "") return;
+        if (!search.trim()) return;
 
         navigate(`/?search=${search}`);
 
@@ -27,46 +93,60 @@ function Navbar() {
 
     return (
 
-        <nav
-            style={{
-                display: "flex",
-                gap: "20px",
-                padding: "20px",
-                background: "#222",
-            }}
-        >
-            <input
-            type="text"
-            placeholder="Search videos..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-           />
+        <nav className="navbar">
 
-        <button onClick={handleSearch}>
-            Search
-        </button>
-
-            <Link to="/" style={{ color: "white" }}>
-                Home
-            </Link>
             <Link
-    to="/subscriptions"
-    style={{ color: "white" }}
->
-    Subscriptions
-</Link>
+                to="/"
+                className="logo"
+            >
+                DTube
+            </Link>
 
-            {
+            <div className="search-box">
 
-                !token ? (
+                <input
+                    type="text"
+                    placeholder="Search videos..."
+                    value={search}
+                    onChange={(e) =>
+                        setSearch(e.target.value)
+                    }
+                    onKeyDown={(e) => {
+
+                        if (e.key === "Enter") {
+
+                            handleSearch();
+
+                        }
+
+                    }}
+                />
+
+                <button onClick={handleSearch}>
+
+                    <FaSearch />
+
+                </button>
+
+            </div>
+
+            <div className="nav-right">
+
+                {!token ? (
 
                     <>
 
-                        <Link to="/login" style={{ color: "white" }}>
+                        <Link
+                            to="/login"
+                            className="auth-link"
+                        >
                             Login
                         </Link>
 
-                        <Link to="/signup" style={{ color: "white" }}>
+                        <Link
+                            to="/signup"
+                            className="auth-link"
+                        >
                             Signup
                         </Link>
 
@@ -76,19 +156,103 @@ function Navbar() {
 
                     <>
 
-                        <Link to="/upload" style={{ color: "white" }}>
+                        <Link
+                            to="/upload"
+                            className="upload-btn"
+                        >
+
+                            <FaUpload />
+
+                            {" "}
+
                             Upload
+
                         </Link>
 
-                        <button onClick={handleLogout}>
-                            Logout
-                        </button>
+                        <div
+                            className="profile"
+                            ref={menuRef}
+                        >
+
+                            <button
+                                className="profile-btn"
+                                onClick={() =>
+                                    setShowMenu(!showMenu)
+                                }
+                            >
+
+                                <FaUserCircle />
+
+                                {" "}
+
+                                {userName}
+
+                            </button>
+
+                            {showMenu && (
+
+                                <div className="dropdown">
+
+                                    <Link
+                                        to="/profile"
+                                        onClick={() =>
+                                            setShowMenu(false)
+                                        }
+                                    >
+                                        My Profile
+                                    </Link>
+
+                                    <Link
+                                        to="/channel/me"
+                                        onClick={() =>
+                                            setShowMenu(false)
+                                        }
+                                    >
+                                        My Channel
+                                    </Link>
+
+                                    <Link
+                                        to="/subscriptions"
+                                        onClick={() =>
+                                            setShowMenu(false)
+                                        }
+                                    >
+                                        Subscriptions
+                                    </Link>
+
+                                    {isAdmin && (
+
+                                        <Link
+                                            to="/admin"
+                                            className="admin-link"
+                                            onClick={() =>
+                                                setShowMenu(false)
+                                            }
+                                        >
+                                            Admin Dashboard
+                                        </Link>
+
+                                    )}
+
+                                    <button
+                                        onClick={
+                                            handleLogout
+                                        }
+                                    >
+                                        Logout
+                                    </button>
+
+                                </div>
+
+                            )}
+
+                        </div>
 
                     </>
 
-                )
+                )}
 
-            }
+            </div>
 
         </nav>
 

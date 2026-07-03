@@ -11,6 +11,8 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import VerifyEmail from "./pages/VerifyEmail";
+import Admin from "./pages/Admin";
+import Profile from "./pages/Profile";
 
 function App() {
     return (
@@ -37,6 +39,22 @@ function App() {
                 <Route
                     path="/verify-email/:token"
                     element={<VerifyEmail />}
+                />
+                <Route
+                    path="/admin"
+                    element={
+                        <ProtectedRoute>
+                            <Admin />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/profile"
+                    element={
+                        <ProtectedRoute>
+                            <Profile />
+                        </ProtectedRoute>
+                    }
                 />
             </Routes>
         </>

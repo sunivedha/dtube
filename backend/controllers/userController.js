@@ -1,6 +1,40 @@
 import User from "../models/users.js";
 import Video from "../models/video.js";
 
+export const getMyProfile = async (req, res) => {
+
+    try {
+
+        const user = await User.findById(req.user.id)
+            .select("-password");
+
+        if (!user) {
+
+            return res.status(404).json({
+                message: "User not found",
+            });
+
+        }
+
+        const videos = await Video.find({
+            uploader: req.user.id,
+        }).sort({ createdAt: -1 });
+
+        res.json({
+            user,
+            videos,
+        });
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: error.message,
+        });
+
+    }
+
+};
+
 export const getUserProfile = async (req, res) => {
 
     try {
@@ -114,6 +148,84 @@ export const unsubscribeUser = async (req, res) => {
 
         res.status(500).json({
             message: error.message
+        });
+
+    }
+
+};
+/*export const getMyProfile = async (req, res) => {
+
+    try {
+
+        const user = await User.findById(req.user.id)
+            .select("-password");
+
+        if (!user) {
+
+            return res.status(404).json({
+                message: "User not found",
+            });
+
+        }
+
+        const videos = await Video.find({
+            uploader: req.user.id,
+        }).sort({ createdAt: -1 });
+
+        res.json({
+            user,
+            videos,
+        });
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: error.message,
+        });
+
+    }
+
+};*/
+
+export const updateMyProfile = async (req, res) => {
+
+    try {
+
+        const { name, profilePicture } = req.body;
+
+        const user = await User.findById(req.user.id);
+
+        if (!user) {
+
+            return res.status(404).json({
+                message: "User not found",
+            });
+
+        }
+
+        if (name) {
+
+            user.name = name;
+
+        }
+
+        if (profilePicture !== undefined) {
+
+            user.profilePicture = profilePicture;
+
+        }
+
+        await user.save();
+
+        res.json({
+            message: "Profile updated successfully",
+            user,
+        });
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: error.message,
         });
 
     }

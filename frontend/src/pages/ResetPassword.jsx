@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import api from "../services/api";
+import "./Auth.css";
 
 function ResetPassword() {
 
@@ -27,7 +28,9 @@ function ResetPassword() {
 
             navigate("/login");
 
-        } catch (error) {
+        }
+
+        catch (error) {
 
             alert(
                 error.response?.data?.message ||
@@ -40,27 +43,53 @@ function ResetPassword() {
 
     return (
 
-        <div>
+        <div className="auth-page">
 
-            <h2>Reset Password</h2>
+            <div className="auth-card">
 
-            <form onSubmit={handleSubmit}>
+                <h2>Reset Password</h2>
 
-                <input
-                    type="password"
-                    placeholder="New Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                />
+                <p
+                    style={{
+                        textAlign: "center",
+                        color: "#666",
+                        marginBottom: "25px",
+                    }}
+                >
+                    Choose a new password for your account.
+                </p>
 
-                <br /><br />
+                <form
+                    className="auth-form"
+                    onSubmit={handleSubmit}
+                >
 
-                <button type="submit">
-                    Reset Password
-                </button>
+                    <input
+                        type="password"
+                        placeholder="New Password"
+                        value={password}
+                        onChange={(e)=>setPassword(e.target.value)}
+                        required
+                        autoComplete="new-password"
+                    />
 
-            </form>
+                    <button
+                        type="submit"
+                        className="auth-btn"
+                    >
+                        Reset Password
+                    </button>
+
+                    <Link
+                        to="/login"
+                        className="auth-link"
+                    >
+                        Back to Login
+                    </Link>
+
+                </form>
+
+            </div>
 
         </div>
 
